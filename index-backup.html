@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SP Films | Cinematic Films</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #0b0b0b;
+      --gold: #c9a24d;
+      --white: #ffffff;
+      --gray: #bfbfbf;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    }
+
+    .logo {
+      max-width: 180px;
+      margin-bottom: 40px;
+      filter: drop-shadow(0 10px 30px rgba(201, 162, 77, 0.3));
+      animation: fadeIn 1s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeIn 1s ease 0.3s both;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--gray);
+      max-width: 600px;
+      margin-bottom: 40px;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      animation: fadeIn 1s ease 0.9s both;
+    }
+
+    .cta-button:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(201, 162, 77, 0.4);
+    }
+
+    /* Portfolio */
+    .portfolio {
+      padding: 100px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 60px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .film-card {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      border: 1px solid #222;
+    }
+
+    .film-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(201, 162, 77, 0.3);
+      border-color: var(--gold);
+    }
+
+    .film-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .film-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .film-card:hover .overlay {
+      opacity: 1;
+    }
+
+    .overlay h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 80px 5%;
+      text-align: center;
+      background: #070707;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 14px 30px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .contact-button:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .offer {
+      color: var(--gray);
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 5%;
+      text-align: center;
+      color: var(--gray);
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .logo {
+        max-width: 140px;
+      }
+
+      .portfolio {
+        padding: 60px 5%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="SP film Logo.jpeg" alt="SP Films" class="logo">
+    <h1>Cinematic Excellence</h1>
+    <p>Creating timeless films that capture the essence of your most precious moments</p>
+    <a href="https://wa.me/15706774953" class="cta-button">
+      <i class="fab fa-whatsapp"></i>
+      Book Your Film
+    </a>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio">
+    <h2 class="section-title">Our Films</h2>
+    <div class="grid">
+      
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=500&fit=crop" alt="Wedding Film">
+        <div class="overlay">
+          <h3>Wedding Films</h3>
+        </div>
+      </div>
+
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&h=500&fit=crop" alt="Pre-Wedding">
+        <div class="overlay">
+          <h3>Pre-Wedding Stories</h3>
+        </div>
+      </div>
+
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=500&fit=crop" alt="Corporate">
+        <div class="overlay">
+          <h3>Corporate Events</h3>
+        </div>
+      </div>
+
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=500&fit=crop" alt="Events">
+        <div class="overlay">
+          <h3>Special Events</h3>
+        </div>
+      </div>
+
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&h=500&fit=crop" alt="Cultural">
+        <div class="overlay">
+          <h3>Cultural Celebrations</h3>
+        </div>
+      </div>
+
+      <div class="film-card">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=800&h=500&fit=crop" alt="Outdoor">
+        <div class="overlay">
+          <h3>Destination Films</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <h2>Let's Create Your Story</h2>
+    <div class="contact-buttons">
+      <a href="https://wa.me/15706774953" class="contact-button">
+        <i class="fab fa-whatsapp"></i>
+        WhatsApp
+      </a>
+      <a href="tel:15706774953" class="contact-button">
+        <i class="fas fa-phone"></i>
+        Call Now
+      </a>
+    </div>
+    <p class="offer"><i class="fas fa-star"></i> UGNT Members receive 15% OFF</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 SP Films · Luxury Cinematic Photography · Aubrey, TX</p>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/15706774953" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
+
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --black-light: #1a1a1a;
+      --gold: #c9a24d;
+      --gold-light: #d4b366;
+      --white: #ffffff;
+      --gray: #bfbfbf;
+      --gray-dark: #666666;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Loading Animation */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--gray-dark);
+      border-top: 2px solid var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    header {
+      padding: 80px 8% 60px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23c9a24d" opacity="0.03"/><circle cx="75" cy="75" r="1" fill="%23c9a24d" opacity="0.03"/><circle cx="50" cy="10" r="1" fill="%23c9a24d" opacity="0.03"/><circle cx="10" cy="60" r="1" fill="%23c9a24d" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      pointer-events: none;
+    }
+
+    .logo-container {
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .header-logo {
+      max-width: 200px;
+      height: auto;
+      filter: drop-shadow(0 10px 30px rgba(201, 162, 77, 0.3));
+      transition: var(--transition);
+    }
+
+    .header-logo:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 15px 40px rgba(201, 162, 77, 0.5));
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      transform: translateY(100px);
+      opacity: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(201, 162, 77, 0.3);
+    }
+
+    .back-to-top.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .back-to-top:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(201, 162, 77, 0.4);
+    }
+
+    /* FILTERS */
+    .filters {
+      text-align: center;
+      margin: 50px 0;
+      padding: 0 8%;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .filters button {
+      background: transparent;
+      border: 2px solid #333;
+      color: var(--gray);
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      min-width: 100px;
+    }
+
+    .filters button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .filters button:hover::before {
+      left: 100%;
+    }
+
+    .filters button:hover,
+    .filters button.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(201, 162, 77, 0.3);
+    }
+
+    .filters button.active {
+      background: rgba(201, 162, 77, 0.1);
+    }
+
+    /* GRID */
+    .grid-container {
+      padding: 0 8% 80px;
+      min-height: 60vh;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .film {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #222;
+      cursor: pointer;
+      border-radius: 15px;
+      background: var(--black-light);
+      transition: var(--transition);
+      aspect-ratio: 16/10;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .film.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    .film.fade-in {
+      animation: filmFadeIn 0.6s ease forwards;
+    }
+
+    @keyframes filmFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .film:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 162, 77, 0.3);
+    }
+
+    .film-media {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .film img,
+    .film video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .film:hover img,
+    .film:hover video {
+      transform: scale(1.08);
+    }
+
+    .film video {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .film.playing video {
+      opacity: 1;
+    }
+
+    .film.playing img {
+      opacity: 0;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(201, 162, 77, 0.9);
+      border: none;
+      border-radius: 50%;
+      color: var(--black);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .play-button:hover {
+      background: var(--gold);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.7) 0%,
+        rgba(201, 162, 77, 0.1) 50%,
+        rgba(0,0,0,0.8) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: var(--transition);
+      backdrop-filter: blur(2px);
+    }
+
+    .film:hover .overlay {
+      opacity: 1;
+    }
+
+    .overlay span {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-bottom: 10px;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .film:hover .overlay span {
+      transform: translateY(0);
+    }
+
+    .overlay .category {
+      color: var(--gray);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray);
+      display: none;
+    }
+
+    .no-results.show {
+      display: block;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .no-results i {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .no-results h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #070707 0%, var(--black-light) 100%);
+      padding: 100px 8%;
+      text-align: center;
+      position: relative;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 16px 32px;
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 600;
+      border-radius: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .cta a:hover::before {
+      left: 0;
+    }
+
+    .cta a:hover {
+      color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(201, 162, 77, 0.4);
+    }
+
+    .ugnt-offer {
+      margin-top: 25px;
+      color: var(--gray);
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ugnt-offer i {
+      color: var(--gold);
+    }
+
+    /* WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+      z-index: 1000;
+    }
+
+    .whatsapp:hover {
+      background: #128c7e;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp i {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 8% 30px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      border-top: 1px solid #333;
+      background: var(--black-light);
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      header {
+        padding: 60px 5% 40px;
+      }
+
+      .header-logo {
+        max-width: 150px;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      .filters {
+        padding: 20px 5%;
+        margin: 30px 0;
+      }
+
+      .filter-container {
+        gap: 8px;
+      }
+
+      .filters button {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        min-width: 80px;
+      }
+
+      .grid-container {
+        padding: 0 5% 60px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .film {
+        border-radius: 12px;
+      }
+
+      .overlay span {
+        font-size: 1.2rem;
+      }
+
+      .cta {
+        padding: 60px 5%;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .whatsapp {
+        padding: 14px 18px;
+        font-size: 0.9rem;
+      }
+
+      .back-to-top {
+        bottom: 80px;
+        right: 20px;
+      }
+
+      footer {
+        padding: 40px 5% 20px;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        position: static;
+      }
+
+      .filter-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .filters button {
+        width: 200px;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="SP film Logo.jpeg" alt="SP Films Logo" class="header-logo">
+    </div>
+    <h1>Our Films</h1>
+    <p>Cinematic stories crafted with emotion and elegance</p>
+  </header>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter-container">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="wedding">Weddings</button>
+      <button data-filter="event">Events</button>
+      <button data-filter="corporate">Corporate</button>
+      <button data-filter="cultural">Cultural</button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid-container">
+    <div class="grid" id="filmGrid">
+      
+      <!-- Wedding Films -->
+      <div class="film" data-category="wedding">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop" alt="Wedding Film" loading="lazy">
+          <video muted loop preload="none">
+            <source src="wedding-1.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Eternal Vows</span>
+          <div class="category">Wedding</div>
+        </div>
+      </div>
+
+      <div class="film" data-category="wedding">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&h=400&fit=crop" alt="Pre Wedding" loading="lazy">
+          <video muted loop preload="none">
+            <source src="prewedding-1.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Love Story</span>
+          <div class="category">Pre-Wedding</div>
+        </div>
+      </div>
+
+      <!-- Event Films -->
+      <div class="film" data-category="event">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&h=400&fit=crop" alt="Birthday" loading="lazy">
+          <video muted loop preload="none">
+            <source src="event-1.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Milestone Celebration</span>
+          <div class="category">Private Event</div>
+        </div>
+      </div>
+
+      <!-- Corporate Films -->
+      <div class="film" data-category="corporate">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&h=400&fit=crop" alt="Corporate" loading="lazy">
+          <video muted loop preload="none">
+            <source src="corporate-1.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Corporate Excellence</span>
+          <div class="category">Corporate Event</div>
+        </div>
+      </div>
+
+      <!-- Cultural Films -->
+      <div class="film" data-category="cultural">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=400&fit=crop" alt="Cultural" loading="lazy">
+          <video muted loop preload="none">
+            <source src="cultural-1.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Cultural Heritage</span>
+          <div class="category">Cultural Event</div>
+        </div>
+      </div>
+
+      <!-- More Wedding Films -->
+      <div class="film" data-category="wedding">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=600&h=400&fit=crop" alt="Outdoor Wedding" loading="lazy">
+          <video muted loop preload="none">
+            <source src="wedding-2.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Garden Romance</span>
+          <div class="category">Wedding</div>
+        </div>
+      </div>
+
+      <!-- More Corporate -->
+      <div class="film" data-category="corporate">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&h=400&fit=crop" alt="Conference" loading="lazy">
+          <video muted loop preload="none">
+            <source src="corporate-2.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Innovation Summit</span>
+          <div class="category">Corporate</div>
+        </div>
+      </div>
+
+      <!-- More Events -->
+      <div class="film" data-category="event">
+        <div class="film-media">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop" alt="Celebration" loading="lazy">
+          <video muted loop preload="none">
+            <source src="event-2.mp4" type="video/mp4">
+          </video>
+          <button class="play-button"><i class="fas fa-play"></i></button>
+        </div>
+        <div class="overlay">
+          <span>Grand Celebration</span>
+          <div class="category">Special Event</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- No Results Message -->
+    <div class="no-results" id="noResults">
+      <i class="fas fa-film"></i>
+      <h3>No films found</h3>
+      <p>Try selecting a different category</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to turn your event into cinema?</h2>
+    <div class="cta-buttons">
+      <a href="https://wa.me/15706774953">
+        <i class="fab fa-whatsapp"></i>
+        Book via WhatsApp
+      </a>
+      <a href="tel:15706774953">
+        <i class="fas fa-phone"></i>
+        Call Now
+      </a>
+    </div>
+    <div class="ugnt-offer">
+      <i class="fas fa-star"></i>
+      UGNT Members receive 15% OFF
+    </div>
+  </section>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- WHATSAPP -->
+  <a class="whatsapp" href="https://wa.me/15706774953">
+    <i class="fab fa-whatsapp"></i>
+    WhatsApp
+  </a>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+      </div>
+      <p>© 2026 SP Films · Luxury Cinematic Photography · Aubrey, TX</p>
+    </div>
+  </footer>
+
+  <script>
+    // Loading Screen
+    window.addEventListener('load', function() {
+      const loading = document.getElementById('loading');
+      setTimeout(() => {
+        loading.classList.add('hidden');
+      }, 500);
+    });
+
+    // Filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.filters button');
+      const filmItems = document.querySelectorAll('.film');
+      const noResults = document.getElementById('noResults');
+      const grid = document.getElementById('filmGrid');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filter = this.getAttribute('data-filter');
+          
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filter items
+          let visibleCount = 0;
+          
+          filmItems.forEach((item, index) => {
+            const category = item.getAttribute('data-category');
+            const shouldShow = filter === 'all' || category === filter;
+            
+            if (shouldShow) {
+              visibleCount++;
+              item.classList.remove('hidden');
+              setTimeout(() => {
+                item.classList.add('fade-in');
+              }, index * 100);
+            } else {
+              item.classList.add('hidden');
+              item.classList.remove('fade-in');
+            }
+          });
+          
+          // Show/hide no results message
+          if (visibleCount === 0) {
+            noResults.classList.add('show');
+          } else {
+            noResults.classList.remove('show');
+          }
+        });
+      });
+
+      // Video hover functionality
+      filmItems.forEach(film => {
+        const img = film.querySelector('img');
+        const video = film.querySelector('video');
+        const playButton = film.querySelector('.play-button');
+        
+        let hoverTimer;
+        
+        film.addEventListener('mouseenter', function() {
+          if (video && video.src) {
+            hoverTimer = setTimeout(() => {
+              video.currentTime = 0;
+              video.play().then(() => {
+                film.classList.add('playing');
+              }).catch(e => {
+                // Auto-play prevented, that's fine
+              });
+            }, 300);
+          }
+        });
+        
+        film.addEventListener('mouseleave', function() {
+          clearTimeout(hoverTimer);
+          if (video) {
+            video.pause();
+            video.currentTime = 0;
+            film.classList.remove('playing');
+          }
+        });
+        
+        // Play button click
+        if (playButton && video) {
+          playButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (video.paused) {
+              video.play();
+              film.classList.add('playing');
+              playButton.style.display = 'none';
+            } else {
+              video.pause();
+              film.classList.remove('playing');
+              playButton.style.display = 'flex';
+            }
+          });
+        }
+      });
+
+      // Back to top functionality
+      const backToTop = document.getElementById('backToTop');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      
+      backToTop.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Lazy loading images
+      const images = document.querySelectorAll('img[loading="lazy"]');
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.src;
+              img.classList.add('loaded');
+              observer.unobserve(img);
+            }
+          });
+        });
+        
+        images.forEach(img => imageObserver.observe(img));
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Add scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+          }
+        });
+      }, observerOptions);
+
+      filmItems.forEach(film => {
+        observer.observe(film);
+      });
+    });
+
+    // Performance optimization
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+      video.addEventListener('loadeddata', function() {
+        this.setAttribute('data-loaded', 'true');
+      });
+    });
+
+    // Error handling for missing images
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik0yODcuNSAyMDBMMzAwIDIxMi41TDMxMi41IDIwMEwzMDAgMTg3LjVMMjg3LjUgMjAwWiIgZmlsbD0iI2M5YTI0ZCIvPgo8dGV4dCB4PSIzMDAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5YTI0ZCIgZm9udC1mYW1pbHk9IkludGVyIiBmb250LXNpemU9IjE0Ij5TUCBGaWxtczwvdGV4dD4KPC9zdmc+';
+        this.alt = 'SP Films Preview';
+      });
+    });
+  </script>
+
+</body>
+</html>

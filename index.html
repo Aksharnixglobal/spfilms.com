@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP Films | Every Story Deserves Cinema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0B0B0B;
+            --gold: #C9A24D;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(11, 11, 11, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 162, 77, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            padding: 0.8rem 4rem;
+            background: rgba(11, 11, 11, 0.95);
+        }
+
+        .nav-logo {
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(201, 162, 77, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .nav-logo {
+            height: 50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.7rem 1.5rem;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: 0;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: #b8903d;
+            color: var(--black);
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* HERO SECTION - Full Screen Cinematic */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(11,11,11,0.7) 0%, rgba(11,11,11,0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .logo-hero {
+            width: 120px;
+            height: auto;
+            margin-bottom: 3rem;
+            filter: drop-shadow(0 0 30px rgba(201, 162, 77, 0.4));
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: lineExpand 1.5s ease forwards 0.5s;
+        }
+
+        @keyframes lineExpand {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 80px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--white);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 1s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 1.3s;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* SIGNATURE WORK - Interactive */
+        .signature-work {
+            padding: 8rem 2rem;
+            background: var(--black);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 5rem;
+            font-weight: 300;
+        }
+
+        .films-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .film-item {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1a1a1a;
+        }
+
+        .film-item video,
+        .film-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .film-item:hover video,
+        .film-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .film-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(201,162,77,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .film-item:hover::before {
+            opacity: 1;
+        }
+
+        .film-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(11,11,11,0.95), transparent);
+            z-index: 2;
+        }
+
+        .film-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .film-info p {
+            color: #bbb;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* ABOUT US */
+        .about-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, #1a1a1a 0%, var(--black) 100%);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .about-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .about-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .about-text .story-line {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .about-text .story-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+
+        .about-text p {
+            color: #999;
+            line-height: 1.8;
+            margin-top: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .about-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 200px;
+            height: 200px;
+            border: 1px solid var(--gold);
+            z-index: 1;
+        }
+
+        /* SERVICES */
+        .services-section {
+            padding: 8rem 2rem;
+            background: var(--black);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(201, 162, 77, 0.05) 0%, transparent 100%);
+            border: 1px solid rgba(201, 162, 77, 0.15);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .service-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* WHY SP FILMS - Trust Builder */
+        .why-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--black) 0%, #1a1a1a 100%);
+        }
+
+        .trust-cards {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .trust-card {
+            padding: 3rem 2rem;
+            background: rgba(201, 162, 77, 0.05);
+            border: 1px solid rgba(201, 162, 77, 0.2);
+            text-align: center;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .trust-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .trust-card:hover {
+            background: rgba(201, 162, 77, 0.1);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .trust-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .trust-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .trust-card p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--black) 0%, #1a1a1a 100%);
+        }
+
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            color: #bbb;
+        }
+
+        .contact-detail i {
+            font-size: 1.3rem;
+            color: var(--gold);
+            width: 30px;
+        }
+
+        .contact-detail a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-detail a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form-container {
+            background: rgba(201, 162, 77, 0.05);
+            padding: 3rem;
+            border: 1px solid rgba(201, 162, 77, 0.2);
+        }
+
+        .contact-form-container h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row label {
+            display: block;
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-row input,
+        .form-row textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 162, 77, 0.3);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-row textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row input:focus,
+        .form-row textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #b8903d;
+        }
+
+        /* BOOKING SECTION */
+        .booking-section {
+            padding: 8rem 2rem;
+            background: var(--black);
+        }
+
+        .booking-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 3rem;
+            border: 1px solid rgba(201, 162, 77, 0.2);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            opacity: 0.4;
+            transition: opacity 0.3s ease;
+        }
+
+        .step.active {
+            opacity: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(201, 162, 77, 0.2);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-number {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .booking-form-step {
+            display: none;
+        }
+
+        .booking-form-step.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 162, 77, 0.3);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group option {
+            background: #1a1a1a;
+            color: var(--white);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .btn-back {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid rgba(201, 162, 77, 0.5);
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: rgba(201, 162, 77, 0.1);
+        }
+
+        .btn-next {
+            padding: 1rem 2rem;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-next:hover {
+            background: #b8903d;
+        }
+
+        .confirmation-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .confirmation-screen.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .confirmation-screen i {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .confirmation-screen h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-screen p {
+            color: #999;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* SOCIAL PROOF */
+        .testimonials {
+            padding: 8rem 2rem;
+            background: var(--black);
+        }
+
+        .testimonial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .testimonial {
+            background: #1a1a1a;
+            padding: 3rem;
+            border-left: 3px solid var(--gold);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .author-info h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .author-info p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* INSTAGRAM REELS */
+        .instagram-section {
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(180deg, var(--black) 0%, #1a1a1a 100%);
+        }
+
+        .reels-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .reel-item {
+            position: relative;
+            aspect-ratio: 9/16;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #1a1a1a;
+        }
+
+        .reel-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 11, 11, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .reel-item:hover .reel-overlay {
+            opacity: 1;
+        }
+
+        .reel-overlay i {
+            font-size: 3rem;
+            color: var(--gold);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--black);
+            text-align: center;
+            border-top: 1px solid rgba(201, 162, 77, 0.2);
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7);
+        }
+
+        /* FULLSCREEN VIDEO PLAYER */
+        .fullscreen-player {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fullscreen-player.active {
+            display: flex;
+        }
+
+        .player-content {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .player-content video {
+            width: 100%;
+            height: auto;
+        }
+
+        .close-player {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-player:hover {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(11, 11, 11, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.3s ease;
+                backdrop-filter: blur(20px);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .films-container {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .step {
+                flex-basis: calc(50% - 0.5rem);
+            }
+
+            .reels-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <img src="SP film Logo.jpeg" alt="SP Films" class="nav-logo">
+        <ul class="nav-menu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#films">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#booking" class="nav-cta">Book Now</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://cdn.coverr.co/videos/coverr-wedding-couple-walking-together-6509/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="SP film Logo.jpeg" alt="SP Films" class="logo-hero">
+            <div class="gold-line"></div>
+            <h1>Every story deserves cinema.</h1>
+            <div class="hero-buttons">
+                <a href="#films" class="btn-primary">
+                    <span><i class="fas fa-film"></i> View Films</span>
+                </a>
+                <a href="#booking" class="btn-secondary">
+                    <span><i class="fas fa-calendar-check"></i> Book Your Date</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="about-section" id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>WHO WE ARE</h3>
+                <div class="story-line">We don't take photos.</div>
+                <div class="story-line">We freeze emotions.</div>
+                <div class="story-line">We turn moments into memories.</div>
+                <p>
+                    SP Films was born from a passion for storytelling through the lens of cinema. Every frame we capture is crafted with artistic precision, transforming ordinary moments into extraordinary visual narratives. We believe that every love story, every celebration, every milestone deserves to be told with the same care and attention as a Hollywood production.
+                </p>
+                <p>
+                    Our approach combines technical excellence with emotional depth, ensuring that decades from now, you'll relive these moments as vividly as the day they happened.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800" alt="Behind the Scenes">
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE WORK -->
+    <section class="signature-work" id="films">
+        <h2 class="section-title">Signature Work</h2>
+        <p class="section-subtitle">Quality over quantity. Every frame tells a story.</p>
+        <div class="films-container">
+            <div class="film-item" onclick="window.open('https://youtu.be/Szr1Ifaa1AU?si=0eJfVkOkFXHSJ1OV', '_blank')">
+                <img src="https://img.youtube.com/vi/Szr1Ifaa1AU/maxresdefault.jpg" alt="Latest Work">
+                <div class="film-info">
+                    <h3>Featured Film</h3>
+                    <p>Capturing life's beautiful moments with cinematic excellence</p>
+                </div>
+            </div>
+
+            <div class="film-item" onclick="openPlayer(this)" data-video="https://cdn.coverr.co/videos/coverr-bride-and-groom-8695/1080p.mp4">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Wedding Films">
+                <div class="film-info">
+                    <h3>Wedding Films</h3>
+                    <p>Timeless love stories captured in cinematic perfection</p>
+                </div>
+            </div>
+
+            <div class="film-item" onclick="openPlayer(this)" data-video="https://cdn.coverr.co/videos/coverr-couple-dancing-together-8723/1080p.mp4">
+                <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800" alt="Pre-Wedding Stories">
+                <div class="film-info">
+                    <h3>Pre-Wedding Stories</h3>
+                    <p>Romantic journeys before the big day</p>
+                </div>
+            </div>
+
+            <div class="film-item" onclick="openPlayer(this)" data-video="https://cdn.coverr.co/videos/coverr-party-celebration-8458/1080p.mp4">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Event Cinematics">
+                <div class="film-info">
+                    <h3>Event Cinematics</h3>
+                    <p>Celebrations captured with luxury and emotion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Cinematic excellence across every occasion</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-ring"></i>
+                <h3>Wedding Films</h3>
+                <p>Full-day coverage capturing every emotion, from getting ready to the last dance. Cinematic edits that tell your complete love story.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heart"></i>
+                <h3>Pre-Wedding Stories</h3>
+                <p>Romantic short films that showcase your journey together. Shot at stunning locations with creative direction.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-champagne-glasses"></i>
+                <h3>Event Cinematics</h3>
+                <p>Corporate events, celebrations, and special occasions filmed with luxury production quality.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-video"></i>
+                <h3>Corporate Videos</h3>
+                <p>Brand storytelling, product launches, and promotional content that elevates your business.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-film"></i>
+                <h3>Documentary Films</h3>
+                <p>Authentic stories told with depth and artistry. Perfect for brands, families, or personal projects.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-camera-retro"></i>
+                <h3>Portrait Films</h3>
+                <p>Cinematic portraits that go beyond stills. Motion-based visual stories that capture personality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SP FILMS -->
+    <section class="why-section">
+        <h2 class="section-title">Why SP Films</h2>
+        <p class="section-subtitle">Clean. Confident. Trusted.</p>
+        <div class="trust-cards">
+            <div class="trust-card">
+                <i class="fas fa-video"></i>
+                <h3>Luxury Cinematic Visuals</h3>
+                <p>Shot with premium equipment and artistic precision</p>
+            </div>
+            <div class="trust-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Story-Driven Approach</h3>
+                <p>Every film is crafted around your unique narrative</p>
+            </div>
+            <div class="trust-card">
+                <i class="fas fa-crown"></i>
+                <h3>Premium Equipment & Editing</h3>
+                <p>Industry-leading tools for stunning results</p>
+            </div>
+            <div class="trust-card">
+                <i class="fas fa-users"></i>
+                <h3>Trusted by UGNT Community</h3>
+                <p>Recommended by those who value excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-section" id="booking">
+        <h2 class="section-title">Book Your Date</h2>
+        <p class="section-subtitle">Let's create something beautiful together</p>
+        <div class="booking-container">
+            <div class="booking-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Service</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Date</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Location</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Contact</div>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <!-- Step 1: Select Service -->
+                <div class="booking-form-step active" data-step="1">
+                    <div class="form-group">
+                        <label>Select Service</label>
+                        <select id="service">
+                            <option value="">Choose a service...</option>
+                            <option value="portraits">Portraits (HS Seniors, Families, Couples)</option>
+                            <option value="religious">Special Events & Religious Ceremonies (Pooja, etc.)</option>
+                            <option value="cultural">Indian Cultural Events (Baby Shower, Birthday, Diwali, etc.)</option>
+                            <option value="prewedding">Pre-Wedding Story</option>
+                            <option value="corporate">Corporate Video</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button class="btn-next" onclick="nextStep(2)">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Date -->
+                <div class="booking-form-step" data-step="2">
+                    <div class="form-group">
+                        <label>Event Date</label>
+                        <input type="date" id="eventDate" min="2026-02-01">
+                    </div>
+                    <div class="form-buttons">
+                        <button class="btn-back" onclick="prevStep(1)">Back</button>
+                        <button class="btn-next" onclick="nextStep(3)">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Location -->
+                <div class="booking-form-step" data-step="3">
+                    <div class="form-group">
+                        <label>Event Location</label>
+                        <input type="text" id="location" placeholder="City, Venue Name">
+                    </div>
+                    <div class="form-buttons">
+                        <button class="btn-back" onclick="prevStep(2)">Back</button>
+                        <button class="btn-next" onclick="nextStep(4)">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Contact Details -->
+                <div class="booking-form-step" data-step="4">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="name" placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 (570) 677-4953">
+                    </div>
+                    <div class="form-buttons">
+                        <button class="btn-back" onclick="prevStep(3)">Back</button>
+                        <button class="btn-next" onclick="submitBooking()">Submit Booking</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Screen -->
+            <div class="confirmation-screen">
+                <i class="fas fa-check-circle"></i>
+                <h2>Your story is now in production.</h2>
+                <p>We've received your booking request. Our team will contact you within 24 hours to discuss your vision and confirm all details.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Let's discuss your vision</p>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+15706774953">+1 (570) 677-4953</a>
+                </div>
+                <div class="contact-detail">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/15706774953" target="_blank">WhatsApp Us</a>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Serving DFW Area</span>
+                </div>
+                <div style="margin-top: 3rem;">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Follow Our Journey</h3>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <a href="https://instagram.com" target="_blank" style="color: var(--gold); font-size: 1.8rem; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" style="color: var(--gold); font-size: 1.8rem; transition: all 0.3s ease;"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com" target="_blank" style="color: var(--gold); font-size: 1.8rem; transition: all 0.3s ease;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-container">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <label>Your Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email Address</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number</label>
+                        <input type="tel" id="contactPhone">
+                    </div>
+                    <div class="form-row">
+                        <label>Your Message</label>
+                        <textarea id="contactMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Client Stories</h2>
+        <p class="section-subtitle">Real experiences. Real emotions.</p>
+        <div class="testimonial-container">
+            <div class="testimonial">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "SP Films captured our wedding day in a way that still brings tears to our eyes. The cinematic quality and emotional storytelling are beyond anything we imagined. Absolutely worth every penny."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Client" class="author-image">
+                    <div class="author-info">
+                        <h4>Priya & Rahul Sharma</h4>
+                        <p>Wedding Film · December 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "Professional, creative, and incredibly talented. Our pre-wedding film was like watching a movie. Every frame was perfect, and the team made us feel comfortable throughout. Highly recommended!"
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" alt="Client" class="author-image">
+                    <div class="author-info">
+                        <h4>Anil & Deepa Patel</h4>
+                        <p>Pre-Wedding Story · January 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "We chose SP Films for our corporate event, and they delivered a stunning video that elevated our brand. The attention to detail and storytelling approach made all the difference."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" alt="Client" class="author-image">
+                    <div class="author-info">
+                        <h4>Tech Innovations Inc.</h4>
+                        <p>Corporate Event · November 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM REELS -->
+    <section class="instagram-section">
+        <h2 class="section-title">Follow Our Journey</h2>
+        <p class="section-subtitle">@spfilms · Tap to open Instagram</p>
+        <div class="reels-container">
+            <div class="reel-item" onclick="window.open('https://instagram.com', '_blank')">
+                <video muted loop playsinline onloadedmetadata="this.play()">
+                    <source src="https://cdn.coverr.co/videos/coverr-couple-holding-hands-8724/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="reel-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="reel-item" onclick="window.open('https://instagram.com', '_blank')">
+                <video muted loop playsinline onloadedmetadata="this.play()">
+                    <source src="https://cdn.coverr.co/videos/coverr-bride-preparing-8691/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="reel-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="reel-item" onclick="window.open('https://instagram.com', '_blank')">
+                <video muted loop playsinline onloadedmetadata="this.play()">
+                    <source src="https://cdn.coverr.co/videos/coverr-romantic-couple-8722/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="reel-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="reel-item" onclick="window.open('https://instagram.com', '_blank')">
+                <video muted loop playsinline onloadedmetadata="this.play()">
+                    <source src="https://cdn.coverr.co/videos/coverr-celebrating-with-champagne-8457/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="reel-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <img src="SP film Logo.jpeg" alt="SP Films" class="footer-logo">
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/15706774953" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 SP Films. Every story deserves cinema.</p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/15706774953" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- FULLSCREEN VIDEO PLAYER -->
+    <div class="fullscreen-player" id="videoPlayer">
+        <div class="player-content">
+            <button class="close-player" onclick="closePlayer()">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="playerVideo" controls>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Scroll animations for trust cards
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.trust-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Booking form navigation
+        function nextStep(step) {
+            const currentStep = document.querySelector('.booking-form-step.active');
+            const nextStepEl = document.querySelector(`.booking-form-step[data-step="${step}"]`);
+            
+            currentStep.classList.remove('active');
+            nextStepEl.classList.add('active');
+            
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.step[data-step="${step}"]`).classList.add('active');
+        }
+
+        function prevStep(step) {
+            nextStep(step);
+        }
+
+        function submitBooking() {
+            const service = document.getElementById('service').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const location = document.getElementById('location').value;
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+
+            if (!service || !eventDate || !location || !name || !phone) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Send WhatsApp message
+            const message = `New Booking Request:%0A%0AService: ${service}%0ADate: ${eventDate}%0ALocation: ${location}%0AName: ${name}%0APhone: ${phone}`;
+            window.open(`https://wa.me/15706774953?text=${message}`, '_blank');
+
+            // Show confirmation
+            document.querySelector('.booking-form').style.display = 'none';
+            document.querySelector('.booking-steps').style.display = 'none';
+            document.querySelector('.confirmation-screen').classList.add('active');
+        }
+
+        // Fullscreen video player
+        function openPlayer(element) {
+            const videoSrc = element.getAttribute('data-video');
+            const player = document.getElementById('videoPlayer');
+            const video = document.getElementById('playerVideo');
+            
+            video.querySelector('source').src = videoSrc;
+            video.load();
+            player.classList.add('active');
+            video.play();
+        }
+
+        function closePlayer() {
+            const player = document.getElementById('videoPlayer');
+            const video = document.getElementById('playerVideo');
+            
+            player.classList.remove('active');
+            video.pause();
+            video.currentTime = 0;
+        }
+
+        // Close player on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePlayer();
+            }
+        });
+
+        // Auto-play reels on scroll
+        const reelObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector('video');
+                if (video) {
+                    if (entry.isIntersecting) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.reel-item').forEach(reel => {
+            reelObserver.observe(reel);
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // About section scroll animation
+        const aboutObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate story lines sequentially
+                    if (entry.target.classList.contains('about-text')) {
+                        const lines = entry.target.querySelectorAll('.story-line');
+                        lines.forEach((line, index) => {
+                            setTimeout(() => {
+                                line.classList.add('visible');
+                            }, index * 300);
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.about-text, .about-image').forEach(el => {
+            aboutObserver.observe(el);
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const message = document.getElementById('contactMessage').value;
+
+            const whatsappMessage = `New Contact Form Submission:%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AMessage: ${message}`;
+            window.open(`https://wa.me/15706774953?text=${whatsappMessage}`, '_blank');
+
+            // Reset form
+            e.target.reset();
+            alert('Thank you! We\'ll get back to you soon.');
+        });
+    </script>
+</body>
+</html>
